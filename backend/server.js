@@ -21,6 +21,14 @@ if (process.env.JWT_SECRET.length < 32) {
 
 const app = express();
 app.set('trust proxy', 1);
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'Welcome to FinanceFlow API',
+    status: 'running'
+  });
+});
+
 app.use(helmet());
 const allowedOrigins = (process.env.FRONTEND_URL || process.env.CLIENT_URL || 'http://localhost:5173').split(',').map((o) => o.trim());
 const isLocalhost = (o) => /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o);
